@@ -1,0 +1,22 @@
+{
+  "name": "liquid-music-player",
+  "version": "1.3.9",
+  "description": "液态音乐 - 具有液态玻璃视觉风格的本地音乐播放器",
+  "main": "main.js",
+  "author": "",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "pack": "asar pack . app.asar"
+  },
+  "dependencies": {
+    "msedge-tts": "^2.1.0",
+    "music-metadata": "^10.9.1",
+    "node-id3": "^0.2.9",
+    "taglib-wasm": "^1.5.3"
+  },
+  "devDependencies": {
+    "asar": "^3.2.0",
+    "electron": "^33.4.11"
+  }
+}
