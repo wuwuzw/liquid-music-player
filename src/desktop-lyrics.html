@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>液态音乐·桌面歌词</title>
+  <link rel="stylesheet" href="desktop-lyrics.css">
+</head>
+<body>
+  <!-- 歌词显示区（独立背景区域） -->
+  <div class="lyrics-container" id="lyricsContainer">
+    <div class="drag-handle"></div>
+    <!-- 纵向滚动视口（overflow hidden，内部 strip 平滑滚动） -->
+    <div class="lyrics-viewport" id="lyricsViewport">
+      <div class="lyrics-strip" id="lyricsStrip">
+        <div class="lyrics-line" id="lyricsLineCurrent">等待播放…</div>
+        <div class="lyrics-line" id="lyricsLineNext"></div>
+      </div>
+    </div>
+    <div class="lyrics-sub" id="lyricsSub"></div>
+  </div>
+
+
+  <script src="desktop-lyrics.js"></script>
+</body>
+</html>

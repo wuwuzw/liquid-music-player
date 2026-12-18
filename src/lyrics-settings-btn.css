@@ -1,0 +1,58 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.settings-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(15, 15, 25, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35),
+              inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  outline: none;
+  -webkit-app-region: no-drag;
+}
+
+.settings-btn:hover {
+  background: rgba(30, 30, 50, 0.92);
+  color: rgba(255, 255, 255, 0.95);
+  border-color: rgba(107, 166, 255, 0.35);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45),
+              inset 0 1px 0 rgba(255, 255, 255, 0.12),
+              0 0 12px rgba(107, 166, 255, 0.15);
+  transform: scale(1.08);
+}
+
+.settings-btn:active {
+  transform: scale(0.94);
+  transition: transform 0.1s ease;
+}
+
+/* 激活态（点击展开工具栏时） */
+.settings-btn.active {
+  background: rgba(107, 166, 255, 0.22);
+  color: #fff;
+  border-color: rgba(107, 166, 255, 0.5);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35),
+              inset 0 1px 0 rgba(255, 255, 255, 0.1),
+              0 0 14px rgba(107, 166, 255, 0.25);
+}

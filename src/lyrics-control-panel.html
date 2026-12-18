@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>歌词控制面板</title>
+  <link rel="stylesheet" href="lyrics-control-panel.css">
+</head>
+<body>
+  <div class="panel" id="panel">
+    <!-- 分页标签 -->
+    <div class="tab-bar">
+      <button class="tab-btn active" data-tab="basic" id="tabBasic">基础</button>
+      <button class="tab-btn" data-tab="advanced" id="tabAdvanced">高级</button>
+    </div>
+    <!-- 基础页 -->
+    <div class="tab-page active" id="pageBasic">
+      <div class="toolbar-row">
+        <button class="tool-btn ctrl" id="btnPrev" title="上一首">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+        </button>
+        <button class="tool-btn ctrl ctrl-play" id="btnPlayPause" title="播放/暂停">
+          <svg class="icon-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          <svg class="icon-pause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="display:none"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+        </button>
+        <button class="tool-btn ctrl" id="btnNext" title="下一首">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/></svg>
+        </button>
+        <div class="tool-sep"></div>
+        <button class="tool-btn" id="btnFontDec" title="减小字号">
+          <span class="font-icon">A-</span>
+        </button>
+        <span class="font-size-label" id="fontSizeLabel">28</span>
+        <button class="tool-btn" id="btnFontInc" title="增大字号">
+          <span class="font-icon">A+</span>
+        </button>
+        <div class="tool-sep"></div>
+        <button class="tool-btn font-family-btn" id="btnFontFamily" title="切换字体">
+          <span id="fontFamilyLabel">默认</span>
+        </button>
+        <div class="tool-sep"></div>
+        <button class="tool-btn" id="btnBold" title="加粗">
+          <span class="font-icon" style="font-weight:700">B</span>
+        </button>
+        <button class="tool-btn" id="btnAlign" title="对齐方式">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h10M4 18h16"/></svg>
+        </button>
+        <button class="tool-btn" id="btnLineMode" title="单行/双行显示">
+          <span class="font-icon" id="lineModeLabel">双行</span>
+        </button>
+        <button class="tool-btn" id="btnBgTransparent" title="背景透明">
+          <span class="font-icon">无框</span>
+        </button>
+      </div>
+    </div>
+    <!-- 高级页 -->
+    <div class="tab-page" id="pageAdvanced">
+      <div class="toolbar-row">
+        <button class="tool-btn" id="btnKaraoke" title="卡拉OK逐字填充">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h18"/><path d="M3 6h18M3 18h18" opacity="0.3"/><path d="M3 12h8" stroke="#6BA6FF" stroke-width="2.5"/></svg>
+        </button>
+        <div class="tool-sep"></div>
+        <div class="slider-group" title="透明度">
+          <span class="slider-label">透明</span>
+          <input type="range" class="mini-slider" id="opacitySlider" min="30" max="100" value="100">
+        </div>
+        <div class="tool-sep"></div>
+        <button class="tool-btn color-btn active" data-scheme="white-blue" title="白蓝">
+          <span class="color-dot" style="background:#fff;box-shadow:0 0 4px #6BA6FF"></span>
+        </button>
+        <button class="tool-btn color-btn" data-scheme="yellow-orange" title="黄橙">
+          <span class="color-dot" style="background:#FFD700;box-shadow:0 0 4px #FF8C00"></span>
+        </button>
+        <button class="tool-btn color-btn" data-scheme="green-cyan" title="绿青">
+          <span class="color-dot" style="background:#00FF88;box-shadow:0 0 4px #00CED1"></span>
+        </button>
+        <button class="tool-btn color-btn" data-scheme="pink-purple" title="粉紫">
+          <span class="color-dot" style="background:#FF69B4;box-shadow:0 0 4px #9370DB"></span>
+        </button>
+        <button class="tool-btn color-btn" data-scheme="red-gold" title="红金">
+          <span class="color-dot" style="background:#FF4444;box-shadow:0 0 4px #FFD700"></span>
+        </button>
+        <div class="tool-sep"></div>
+        <button class="tool-btn" id="btnLock" title="锁定（鼠标穿透）">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>
+        </button>
+        <button class="tool-btn close-tool" id="btnClose" title="关闭桌面歌词">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="lock-hint" id="lockHint"></div>
+  <script src="lyrics-control-panel.js"></script>
+</body>
+</html>

@@ -1,0 +1,214 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+  background: transparent;
+  color: #fff;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  --opacity: 1;
+}
+
+/* ===== 歌词容器 ===== */
+.lyrics-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 8px 48px;
+  background: rgba(0, 0, 0, calc(0.35 * var(--opacity)));
+  backdrop-filter: blur(12px) saturate(150%);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35),
+              inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  text-align: center;
+  transition: background 0.3s ease, border 0.3s ease, box-shadow 0.3s ease, backdrop-filter 0.3s ease;
+  -webkit-app-region: no-drag;
+  overflow: hidden;
+}
+
+/* 拖动手柄（顶部窄条，只此区域可拖动窗口） */
+.lyrics-container .drag-handle {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 22px;
+  -webkit-app-region: drag;
+  cursor: grab;
+  z-index: 10;
+}
+body.locked .lyrics-container .drag-handle {
+  -webkit-app-region: no-drag;
+  cursor: default;
+}
+
+body.bg-transparent .lyrics-container {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 8px 16px;
+}
+
+/* ===== 歌词视口（overflow: hidden 作为裁剪窗口）===== */
+.lyrics-viewport {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  /* 高度由内部行高自动撑开（双行模式 = 主行高 + 次行高 + margin） */
+}
+
+/* ===== 歌词滚动条（内部两条歌词，垂直排列）===== */
+.lyrics-strip {
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.lyrics-line {
+  font-weight: 700;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  pointer-events: none;
+  /* line-height 和 font-size 由 JS 动态设置 */
+}
+
+.lyrics-line.visible {
+  opacity: 1;
+}
+
+/* 卡拉OK模式 */
+.lyrics-line.karaoke {
+  background: linear-gradient(90deg,
+    var(--karaoke-active) 0%,
+    var(--karaoke-active) var(--kp, 0%),
+    var(--karaoke-dim) var(--kp, 0%),
+    var(--karaoke-dim) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* 下一行（副标题，独立于滚动条之外） */
+.lyrics-sub {
+  font-size: 14px;
+  font-weight: 500;
+  margin-top: 6px;
+  white-space: nowrap;
+  min-height: 20px;
+  opacity: 0;
+  position: relative;
+  z-index: 3;
+  transition: opacity 0.25s ease;
+}
+.lyrics-sub.visible {
+  opacity: calc(0.55 * var(--opacity));
+}
+
+/* 第二行慢回弹出场 */
+@keyframes subLineEnter {
+  0%   { opacity: 0; transform: translateY(12px); }
+  60%  { opacity: 0.65; transform: translateY(-2px); }
+  100% { opacity: 0.65; transform: translateY(0); }
+}
+.lyrics-sub.entering {
+  animation: subLineEnter 0.45s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+  animation-delay: 0.10s;
+  opacity: 0;
+}
+
+/* ===== 字体家族 ===== */
+body.font-sans .lyrics-line,
+body.font-sans .lyrics-sub {
+  font-family: -apple-system, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+}
+body.font-serif .lyrics-line,
+body.font-serif .lyrics-sub {
+  font-family: "SimSun", "STSong", "FangSong", serif;
+}
+body.font-mono .lyrics-line,
+body.font-mono .lyrics-sub {
+  font-family: "Consolas", "Courier New", monospace;
+}
+body.font-kai .lyrics-line,
+body.font-kai .lyrics-sub {
+  font-family: "KaiTi", "STKaiti", "DFKai-SB", serif;
+}
+body.font-hei .lyrics-line,
+body.font-hei .lyrics-sub {
+  font-family: "SimHei", "STHeiti", "Microsoft YaHei", sans-serif;
+}
+body.font-fangsong .lyrics-line,
+body.font-fangsong .lyrics-sub {
+  font-family: "FangSong", "STFangsong", serif;
+}
+
+/* ===== 对齐 ===== */
+body.align-left .lyrics-container { align-items: flex-start; text-align: left; }
+body.align-left .lyrics-viewport { align-items: flex-start; }
+body.align-left .lyrics-line { text-align: left; padding-left: 0; }
+
+body.align-right .lyrics-container { align-items: flex-end; text-align: right; }
+body.align-right .lyrics-viewport { align-items: flex-end; }
+body.align-right .lyrics-line { text-align: right; padding-right: 0; }
+
+/* ===== 色彩方案 ===== */
+body.scheme-white-blue { --karaoke-active: #6BA6FF; --karaoke-dim: rgba(255,255,255,0.35); }
+body.scheme-white-blue .lyrics-line:not(.karaoke) {
+  color: #ffffff;
+  text-shadow: 0 1px 8px rgba(0,0,0,0.5);
+}
+body.scheme-white-blue .lyrics-sub { color: rgba(200,220,255,0.7); text-shadow: 0 1px 4px rgba(0,0,0,0.4); }
+
+body.scheme-yellow-orange { --karaoke-active: #FF8C00; --karaoke-dim: rgba(255,215,0,0.3); }
+body.scheme-yellow-orange .lyrics-line:not(.karaoke) {
+  color: #FFD700;
+  text-shadow: 0 1px 8px rgba(0,0,0,0.5);
+}
+body.scheme-yellow-orange .lyrics-sub { color: rgba(255,200,100,0.65); text-shadow: 0 1px 4px rgba(0,0,0,0.4); }
+
+body.scheme-green-cyan { --karaoke-active: #00CED1; --karaoke-dim: rgba(0,255,136,0.3); }
+body.scheme-green-cyan .lyrics-line:not(.karaoke) {
+  color: #00FF88;
+  text-shadow: 0 1px 8px rgba(0,0,0,0.5);
+}
+body.scheme-green-cyan .lyrics-sub { color: rgba(100,255,200,0.65); text-shadow: 0 1px 4px rgba(0,0,0,0.4); }
+
+body.scheme-pink-purple { --karaoke-active: #9370DB; --karaoke-dim: rgba(255,105,180,0.3); }
+body.scheme-pink-purple .lyrics-line:not(.karaoke) {
+  color: #FF69B4;
+  text-shadow: 0 1px 8px rgba(0,0,0,0.5);
+}
+body.scheme-pink-purple .lyrics-sub { color: rgba(255,180,220,0.65); text-shadow: 0 1px 4px rgba(0,0,0,0.4); }
+
+body.scheme-red-gold { --karaoke-active: #FFD700; --karaoke-dim: rgba(255,68,68,0.3); }
+body.scheme-red-gold .lyrics-line:not(.karaoke) {
+  color: #FF4444;
+  text-shadow: 0 1px 8px rgba(0,0,0,0.5);
+}
+body.scheme-red-gold .lyrics-sub { color: rgba(255,180,100,0.65); text-shadow: 0 1px 4px rgba(0,0,0,0.4); }
+
+/* ===== 单行模式 ===== */
+body.single-line .lyrics-sub { display: none; }
+body.single-line .lyrics-line-next { display: none; }
+
+/* ===== 锁定状态 ===== */
+body.locked .lyrics-container { cursor: default; }
+

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>频谱控制面板</title>
+  <link rel="stylesheet" href="spectrum-control-panel.css">
+</head>
+<body>
+  <div class="panel" id="panel">
+    <!-- 分页标签 -->
+    <div class="tab-bar">
+      <button class="tab-btn active" data-tab="basic" id="tabBasic">基础</button>
+      <button class="tab-btn" data-tab="advanced" id="tabAdvanced">高级</button>
+    </div>
+    <!-- 基础页 -->
+    <div class="tab-page active" id="pageBasic">
+      <div class="toolbar-row">
+        <!-- 播放控制 -->
+        <button class="tool-btn ctrl" id="btnPrev" title="上一首">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+        </button>
+        <button class="tool-btn ctrl ctrl-play" id="btnPlayPause" title="播放/暂停">
+          <svg class="icon-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          <svg class="icon-pause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="display:none"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+        </button>
+        <button class="tool-btn ctrl" id="btnNext" title="下一首">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/></svg>
+        </button>
+        <div class="tool-sep"></div>
+        <!-- 风格切换 -->
+        <button class="tool-btn" id="btnStyle" title="切换频谱风格">
+          <span class="font-icon" id="styleLabel">竖条</span>
+        </button>
+        <div class="tool-sep"></div>
+        <!-- 配色 -->
+        <button class="tool-btn color-btn active" data-scheme="blue-purple" title="蓝紫">
+          <span class="color-dot" style="background:linear-gradient(135deg,#4a90ff,#b08cff)"></span>
+        </button>
+        <button class="tool-btn color-btn" data-scheme="orange-red" title="橙红">
+          <span class="color-dot" style="background:linear-gradient(135deg,#FFD700,#FF4444)"></span>
+        </button>
+        <button class="tool-btn color-btn" data-scheme="green-cyan" title="绿青">
+          <span class="color-dot" style="background:linear-gradient(135deg,#00FF88,#00CED1)"></span>
+        </button>
+        <button class="tool-btn color-btn" data-scheme="pink-purple" title="粉紫">
+          <span class="color-dot" style="background:linear-gradient(135deg,#FF69B4,#9370DB)"></span>
+        </button>
+        <button class="tool-btn color-btn" data-scheme="rainbow" title="彩虹">
+          <span class="color-dot" style="background:linear-gradient(135deg,#ff4444,#ffd700,#00ff88,#4a90ff,#9370db)"></span>
+        </button>
+      </div>
+    </div>
+    <!-- 高级页 -->
+    <div class="tab-page" id="pageAdvanced">
+      <div class="toolbar-row">
+        <!-- 透明度 -->
+        <div class="slider-group" title="透明度">
+          <span class="slider-label">透明</span>
+          <input type="range" class="mini-slider" id="opacitySlider" min="30" max="100" value="100">
+        </div>
+        <div class="tool-sep"></div>
+        <!-- 镜像 -->
+        <button class="tool-btn" id="btnMirror" title="镜像翻转">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18M5 8l4-4v8zM19 8l-4-4v8z" opacity="0.8"/><path d="M3 12h18" stroke-dasharray="2 2" opacity="0.4"/></svg>
+        </button>
+        <!-- 背景透明 -->
+        <button class="tool-btn" id="btnBgTransparent" title="背景透明">
+          <span class="font-icon">无框</span>
+        </button>
+        <!-- 锁定 -->
+        <button class="tool-btn" id="btnLock" title="锁定（鼠标穿透）">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>
+        </button>
+        <!-- 关闭 -->
+        <button class="tool-btn close-tool" id="btnClose" title="关闭桌面频谱">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="lock-hint" id="lockHint"></div>
+  <script src="spectrum-control-panel.js"></script>
+</body>
+</html>
